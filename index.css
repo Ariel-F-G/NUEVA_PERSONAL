@@ -1,0 +1,445 @@
+:root {
+    --clr-primary: #00a6ff;  /* Azul neón principal */
+    --clr-secondary: #0066ff; /* Azul más intenso */
+    --clr-accent: #ff00aa;    /* Rosa neón para contraste */
+    --clr-bg: #0a0a12;       /* Fondo azulado oscuro */
+    --clr-text: #e0e0ff;     /* Texto azul claro */
+    --clr-terminal: #0a0a1a;  /* Terminal azul más oscuro */
+    --clr-terminal-text: #00ccff; /* Texto de terminal azul neón */
+    --clr-scan: rgba(0, 166, 255, 0.2); /* Efecto de escaneo azul */
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Rajdhani', 'Orbitron', sans-serif;
+    background-color: var(--clr-bg);
+    color: var(--clr-text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.matrix-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 2"><path d="M0 0h1v1H0zM1 1h1v1H1z" fill="%23222222"/></svg>');
+    background-size: 20px 20px;
+    opacity: 0.3;
+    z-index: -1;
+}
+
+.cyber-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Efecto de avatar */
+.cyber-avatar-container {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin-bottom: 2rem;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 20px var(--clr-primary);
+}
+
+.cyber-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+    filter: grayscale(30%) contrast(110%);
+    transition: all 0.3s ease;
+}
+
+.cyber-avatar:hover {
+    filter: grayscale(0%) contrast(120%) drop-shadow(0 0 10px var(--clr-primary));
+    border: 2px solid var(--clr-primary);
+}
+
+.cyber-avatar-scan {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: var(--clr-scan);
+    z-index: 3;
+    animation: scan 4s linear infinite;
+    opacity: 0.7;
+}
+
+.cyber-avatar-glitch {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('./imagenes/ariel1.png');
+    background-size: cover;
+    opacity: 0;
+    z-index: 1;
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+    mix-blend-mode: lighten;
+}
+
+@keyframes scan {
+    0% {
+        top: -10px;
+    }
+    100% {
+        top: 220px;
+    }
+}
+
+@keyframes glitch-anim {
+    0% {
+        opacity: 0;
+        transform: translate(0);
+        filter: hue-rotate(0deg);
+    }
+    15% {
+        opacity: 0.1;
+        transform: translate(-5px, 5px);
+        filter: hue-rotate(30deg);
+    }
+    30% {
+        opacity: 0.3;
+        transform: translate(5px, -5px);
+        filter: hue-rotate(60deg);
+    }
+    45% {
+        opacity: 0.5;
+        transform: translate(-5px, 5px);
+        filter: hue-rotate(90deg);
+    }
+    60% {
+        opacity: 0.3;
+        transform: translate(5px, -5px);
+        filter: hue-rotate(120deg);
+    }
+    75% {
+        opacity: 0.1;
+        transform: translate(-5px, 5px);
+        filter: hue-rotate(150deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(0);
+        filter: hue-rotate(180deg);
+    }
+}
+
+/* Texto con efecto glitch */
+.cyber-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--clr-primary);
+    text-shadow: 0 0 10px var(--clr-primary);
+    position: relative;
+}
+
+.glitch {
+    position: relative;
+}
+
+.glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+}
+
+.glitch::before {
+    color: var(--clr-secondary);
+    z-index: -1;
+    animation: glitch-effect 3s infinite;
+}
+
+.glitch::after {
+    color: var(--clr-accent);
+    z-index: -2;
+    animation: glitch-effect 2s infinite reverse;
+}
+
+@keyframes glitch-effect {
+    0% {
+        transform: translate(0);
+    }
+    20% {
+        transform: translate(-3px, 3px);
+    }
+    40% {
+        transform: translate(-3px, -3px);
+    }
+    60% {
+        transform: translate(3px, 3px);
+    }
+    80% {
+        transform: translate(3px, -3px);
+    }
+    100% {
+        transform: translate(0);
+    }
+}
+
+/* Efecto máquina de escribir */
+.cyber-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    color: var(--clr-secondary);
+    text-shadow: 0 0 5px var(--clr-secondary);
+    border-right: 3px solid var(--clr-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes blink-caret {
+    from, to {
+        border-color: transparent;
+    }
+    50% {
+        border-color: var(--clr-secondary);
+    }
+}
+
+/* Botones cyberpunk */
+.cyber-buttons {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.cyber-button {
+    position: relative;
+    padding: 1rem 2rem;
+    border: none;
+    background: transparent;
+    color: var(--clr-text);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+    font-family: 'Rajdhani', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    outline: 2px solid var(--clr-primary);
+    outline-offset: 3px;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.cyber-button-primary {
+    outline-color: var(--clr-primary);
+    color: var(--clr-primary);
+}
+
+.cyber-button-secondary {
+    outline-color: var(--clr-secondary);
+    color: var(--clr-secondary);
+}
+
+.cyber-button-content {
+    position: relative;
+    z-index: 2;
+}
+
+.cyber-button-lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px;
+    z-index: 1;
+}
+
+.cyber-button-light {
+    width: 10px;
+    height: 100%;
+    background: var(--clr-primary);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.cyber-button-primary .cyber-button-light {
+    background: var(--clr-primary);
+}
+
+.cyber-button-secondary .cyber-button-light {
+    background: var(--clr-secondary);
+}
+
+.cyber-button:hover {
+    color: var(--clr-bg);
+    outline-offset: 5px;
+}
+
+.cyber-button:hover .cyber-button-light {
+    opacity: 0.5;
+    animation: light-pulse 1s infinite alternate;
+}
+
+.cyber-button:hover::before {
+    transform: translateY(0);
+    background: linear-gradient(45deg, var(--clr-primary), var(--clr-secondary));
+}
+
+.cyber-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, var(--clr-primary), var(--clr-secondary));
+    z-index: 0;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.cyber-button-primary::before {
+    background: var(--clr-primary);
+}
+
+.cyber-button-secondary::before {
+    background: var(--clr-secondary);
+}
+
+@keyframes light-pulse {
+    from {
+        opacity: 0.3;
+    }
+    to {
+        opacity: 0.8;
+    }
+}
+
+/* Terminal simulada */
+.cyber-terminal {
+    width: 100%;
+    max-width: 700px;
+    background: var(--clr-terminal);
+    border-radius: 5px;
+    overflow: hidden;
+     box-shadow: 0 0 20px rgba(0, 166, 255, 0.3);
+    margin-top: 2rem;
+    font-family: 'Courier New', monospace;
+}
+
+.cyber-terminal-header {
+    background: #1e1e1e;
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cyber-terminal-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.cyber-terminal-btn {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.cyber-terminal-btn-close {
+    background: #ff5f56;
+}
+
+.cyber-terminal-btn-min {
+    background: #ffbd2e;
+}
+
+.cyber-terminal-btn-max {
+    background: #27c93f;
+}
+
+.cyber-terminal-title {
+    color: #888;
+    font-size: 0.8rem;
+}
+
+.cyber-terminal-body {
+    padding: 1rem;
+    color: var(--clr-terminal-text);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    min-height: 120px;
+}
+
+.blinking-cursor {
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    from, to {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .cyber-title {
+        font-size: 2rem;
+    }
+    
+    .cyber-subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .cyber-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .cyber-button {
+        width: 100%;
+        max-width: 250px;
+    }
+}
